@@ -55,8 +55,8 @@ Setiap hari kerja, tim lapangan wajib menyusun **Daily Physical AI Intern Report
 ### Skenario Penggunaan Utama (User Journey):
 1. **Langkah 1 (Izin SD Card)**: Pengguna membuka aplikasi web, lalu mengklik tombol *Beri Izin & Hubungkan SD Card* untuk memilih drive kartu SD (misal `D:` atau folder `recording`).
 2. **Langkah 2 (Pemindaian Kamera)**: Pengguna memasukkan 4 digit nomor kamera (misal `3047`) dan menekan *Scan Otomatis*.
-3. **Langkah 3 (Profil & Lokasi)**: Pengguna memverifikasi nama, role, dan tanggal laporan, serta mengisi pembagian lokasi (misal Kedai QQ: 0 jam 39 menit, Kedai Uma: 1 jam 00 menit).
-4. **Langkah 4 (Hasil & Laporan)**: Sistem langsung menampilkan tabel durasi harian, kalkulasi jam aktual, dan teks laporan harian yang siap disalin (*Salin Laporan*).
+3. **Langkah 3 (Riwayat Log & Penggabungan - Opsional)**: Sistem otomatis menyimpan riwayat setiap kamera. Hasil scan terbaru ditandai jelas dan hanya log tersebut yang tercentang. Pengguna tidak perlu menekan apa pun jika hanya mengecek 1 kamera; cukup centang kamera lain dan klik *Gabungkan Log* jika ingin menyatukan multi-kamera.
+4. **Langkah 4 (Hasil & Laporan)**: Hasil perhitungan jam kerja, rincian tanggal, profil petugas, dan template laporan siap kirim langsung tampil otomatis (*1-Click Scan to Report*).
 
 ---
 
@@ -79,8 +79,12 @@ Setiap hari kerja, tim lapangan wajib menyusun **Daily Physical AI Intern Report
   - *Terhubung*: Menampilkan nama drive/folder dengan aksen warna hijau daun yang menenangkan mata.
 
 ### 4.3 Penyimpanan Log & Penggabungan Multi-Kamera
-- **Penyimpanan Otomatis**: Setiap pemindaian yang berhasil otomatis disimpan ke `localStorage` (`myrobin_scan_logs`).
+- **Penyimpanan Otomatis**: Setiap pemindaian yang berhasil otomatis disimpan ke `localStorage` (`myrobin_camera_logs_v1`).
 - **Pencegahan Duplikasi**: Pemindaian dengan tanggal, kode kamera, dan jumlah file yang sama tidak disimpan ganda.
+- **Seleksi Cerdas & Penandaan Scan Terbaru**:
+  - Hasil scan kamera terbaru otomatis berstatus aktif (`checked = true`), sementara riwayat sebelumnya tidak tercentang (`checked = false`).
+  - Baris scan terbaru diberi lencana visual `Hasil Scan Terbaru (Aktif)`.
+  - Tombol aksi beradaptasi secara dinamis (`1 Kamera Terpilih — Sudah Aktif di Bawah` vs `Gabungkan X Log Kamera Terpilih`).
 - **Penggabungan Multi-Log (*Merge*)**:
   - Pengguna dapat memilih beberapa log (misal kamera 3047 dan kamera 3447 pada tanggal yang sama).
   - Sistem menghitung total jam aktual gabungan dan total kamera aktif.

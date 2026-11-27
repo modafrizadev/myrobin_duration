@@ -352,6 +352,72 @@
       box-shadow: 0 2px 8px rgba(27, 77, 75, 0.08);
     }
 
+    .log-item-row.is-latest {
+      border: 1.5px solid var(--primary);
+      background: #F4FAF9;
+      box-shadow: 0 3px 12px rgba(27, 77, 75, 0.1);
+    }
+
+    .badge-latest-scan {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0E5C56;
+      background: #D1F2EF;
+      border: 1px solid #7AD4CC;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .pulse-dot-sm {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #059669;
+      box-shadow: 0 0 6px #059669;
+      animation: pulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    .log-flow-notice-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid var(--state-success-accent);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--state-success-text);
+      margin-bottom: 14px;
+    }
+
+    .log-flow-notice-icon {
+      color: var(--state-success-accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn-merge-single {
+      background: #E8F5F4 !important;
+      color: var(--primary) !important;
+      border: 1px solid #B2D8D6 !important;
+      box-shadow: none !important;
+      font-weight: 700 !important;
+      opacity: 0.95;
+    }
+
+    .btn-merge-single:hover {
+      background: #D8EFEB !important;
+      transform: none !important;
+    }
+
     .log-item-left {
       display: flex;
       align-items: center;
@@ -1254,40 +1320,11 @@
     <div id="locationBadge" class="location-badge" style="display: none;"></div>
   </section>
 
-  <!-- LANGKAH 3: PROFIL PELAPOR -->
-  <section class="card-panel">
-    <div class="step-header">
-      <div class="step-header-left">
-        <span class="step-badge">3. Profil</span>
-        <span class="step-title">Profil Pelapor</span>
-      </div>
-      <span class="profile-tag">Tersimpan Otomatis di Browser</span>
-    </div>
-    <div class="profile-grid" style="margin-top: 10px;">
-      <div>
-        <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Nama Lengkap</label>
-        <input type="text" id="profName" placeholder="Ketik nama Anda" value="Mohamad Fadli">
-      </div>
-      <div>
-        <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Peran / Posisi</label>
-        <input type="text" id="profRole" placeholder="Contoh: Recording Operations & Data QA" value="Recording Operations & Data QA">
-      </div>
-      <div>
-        <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Kamera Dibawa</label>
-        <input type="text" id="profCamBawa" placeholder="1" value="1">
-      </div>
-      <div>
-        <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Kamera Aktif</label>
-        <input type="text" id="profCamAktif" placeholder="1" value="1">
-      </div>
-    </div>
-  </section>
-
-  <!-- RIWAYAT LOG & PENGGABUNGAN MULTI-KAMERA (OPSIONAL) -->
+  <!-- LANGKAH 3: RIWAYAT LOG KAMERA & PENGGABUNGAN HASIL (OPSIONAL) -->
   <section class="card-panel" id="logHistorySection" style="display: none;">
     <div class="step-header">
       <div class="step-header-left">
-        <span class="step-badge" style="background: var(--accent-teal);">Riwayat Log</span>
+        <span class="step-badge" style="background: var(--accent-teal);">3. Riwayat & Gabung</span>
         <span class="step-title">Riwayat Log Kamera & Penggabungan Hasil</span>
       </div>
       <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="logHistorySummaryText">
@@ -1295,9 +1332,15 @@
       </div>
     </div>
 
-    <!-- PANDUAN RINGKAS CARA GABUNG -->
-    <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.55;">
-      Sistem otomatis menyimpan riwayat setiap kamera yang Anda deteksi. Anda bisa melihat hasil kamera secara terpisah, atau centang 2 kamera atau lebih (misal: <strong>kamera 3047</strong> dan <strong>3447</strong>) lalu klik <strong>Gabungkan Log</strong> untuk menyatukan rekap pada tanggal yang sama.
+    <!-- PANDUAN RINGKAS & REASSURING -->
+    <div class="log-flow-notice-box">
+      <div class="log-flow-notice-icon">
+        <svg class="hi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+      </div>
+      <div class="log-flow-notice-text">
+        <strong>Hasil scan kamera terbaru sudah otomatis langsung aktif di Hasil & Laporan (Langkah 4).</strong><br>
+        <span style="font-size: 12px; color: var(--text-muted);">Jika Anda hanya mengecek 1 kamera, Anda <u>tidak perlu</u> memencet tombol apa pun di sini. Jika ingin menyatukan laporan dengan kamera lain (misal <strong>atlascm3047</strong> dan <strong>atlascm3447</strong>), centang log kamera sebelumnya di bawah lalu klik <strong>Gabungkan Log</strong>.</span>
+      </div>
     </div>
 
     <!-- DAFTAR LOG ITEM -->
@@ -1309,9 +1352,9 @@
         <svg class="hi-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
         <span>Bersihkan Semua Log</span>
       </button>
-      <button type="button" class="btn-auto-scan" id="btnMergeLogs" onclick="mergeSelectedLogs()">
+      <button type="button" class="btn-auto-scan btn-merge-single" id="btnMergeLogs" onclick="handleMergeButtonClick()">
         <svg class="hi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
-        <span>Gabungkan Log Kamera Terpilih</span>
+        <span id="btnMergeLogsText">1 Kamera Terpilih — Sudah Aktif di Bawah</span>
       </button>
     </div>
   </section>
@@ -1339,6 +1382,17 @@
     <!-- WRAPPER KONTEN HASIL AKTIF (DITAMPILKAN SAAT ADA DATA SCAN) -->
     <div id="resultActiveContent" style="display: none; margin-top: 10px;">
 
+    <!-- BANNER HASIL SCAN TUNGGAL (LANGSUNG AKTIF OTOMATIS) -->
+    <div id="singleScanActiveBanner" style="display: none; margin-bottom: 14px; background: #F0FDF4; border: 1.5px solid #BBF7D0; border-radius: var(--radius-md); padding: 10px 16px; font-size: 13px; font-weight: 700; color: var(--state-success-text); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg class="hi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+        <span id="singleScanActiveBannerText">Hasil Scan Kamera Langsung Aktif & Siap Disalin</span>
+      </div>
+      <button type="button" class="btn-sd-change" onclick="scrollToLogSection()" style="padding: 4px 12px; font-size: 11.5px;">
+        <span>Riwayat & Gabung Multi-Kamera &uarr;</span>
+      </button>
+    </div>
+
     <!-- BANNER JIKA MENAMPILKAN HASIL GABUNGAN -->
     <div id="mergedStatusBanner" style="display: none; margin-bottom: 14px; background: #E6F5F4; border: 1.5px solid #3AA39E; border-radius: var(--radius-md); padding: 10px 16px; font-size: 13px; font-weight: 700; color: var(--primary); justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
       <div style="display: flex; align-items: center; gap: 8px;">
@@ -1346,9 +1400,38 @@
         <span id="mergedStatusBannerText">Menampilkan Rekap Gabungan Multi-Kamera</span>
       </div>
       <button type="button" class="btn-sd-change" onclick="scrollToLogSection()" style="padding: 4px 12px; font-size: 11.5px;">
-        <span>Pilih Ulang Kamera</span>
+        <span>Pilih Ulang Kamera &uarr;</span>
       </button>
     </div>
+
+    <!-- PROFIL PELAPOR (COMPACT & COLLAPSIBLE DI LANGKAH 4) -->
+    <details class="profile-details-card" style="margin-bottom: 16px;">
+      <summary class="profile-summary-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg class="hi-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+          <span style="font-size: 13px; font-weight: 700; color: var(--text-main);">Profil Petugas: <strong id="profDisplaySummary" style="color: var(--primary);">Mohamad Fadli</strong> (<span id="profRoleDisplay">Recording Operations & Data QA</span>)</span>
+        </div>
+        <span class="profile-tag">Ubah Profil & Jumlah Kamera &darr;</span>
+      </summary>
+      <div class="profile-grid" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--card-border);">
+        <div>
+          <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Nama Lengkap</label>
+          <input type="text" id="profName" placeholder="Ketik nama Anda" value="Mohamad Fadli">
+        </div>
+        <div>
+          <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Peran / Posisi</label>
+          <input type="text" id="profRole" placeholder="Contoh: Recording Operations & Data QA" value="Recording Operations & Data QA">
+        </div>
+        <div>
+          <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Kamera Dibawa</label>
+          <input type="text" id="profCamBawa" placeholder="1" value="1">
+        </div>
+        <div>
+          <label style="font-size: 11px; margin-bottom: 3px; color: var(--text-muted); font-weight: 600; display: block;">Kamera Aktif</label>
+          <input type="text" id="profCamAktif" placeholder="1" value="1">
+        </div>
+      </div>
+    </details>
 
     <!-- DATE TABS NAVIGATION (PILIH TANGGAL) -->
     <div class="date-tabs-nav" id="dateTabsNav">
@@ -1563,6 +1646,7 @@
     if (localStorage.getItem('prof_role')) document.getElementById('profRole').value = localStorage.getItem('prof_role');
     if (localStorage.getItem('prof_bawa')) document.getElementById('profCamBawa').value = localStorage.getItem('prof_bawa');
     if (localStorage.getItem('prof_aktif')) document.getElementById('profCamAktif').value = localStorage.getItem('prof_aktif');
+    updateProfileDisplaySummary();
   }
 
   function saveProfile() {
@@ -1570,9 +1654,19 @@
     localStorage.setItem('prof_role', document.getElementById('profRole').value);
     localStorage.setItem('prof_bawa', document.getElementById('profCamBawa').value);
     localStorage.setItem('prof_aktif', document.getElementById('profCamAktif').value);
+    updateProfileDisplaySummary();
     if (scanData && activeTabDate !== "ALL") {
       updateSingleReportPreview();
     }
+  }
+
+  function updateProfileDisplaySummary() {
+    const name = document.getElementById('profName')?.value || 'Mohamad Fadli';
+    const role = document.getElementById('profRole')?.value || 'Recording Operations & Data QA';
+    const nameEl = document.getElementById('profDisplaySummary');
+    const roleEl = document.getElementById('profRoleDisplay');
+    if (nameEl) nameEl.textContent = name;
+    if (roleEl) roleEl.textContent = role;
   }
 
   ['profName', 'profRole', 'profCamBawa', 'profCamAktif'].forEach(id => {
@@ -1816,10 +1910,10 @@
       switchDateTab('ALL');
     }
 
-    activateResultView();
-
     // Simpan otomatis ke riwayat log
     saveScanLog(scanData, filterCode, folderName);
+
+    activateResultView();
   }
 
   function activateResultView() {
@@ -1829,9 +1923,26 @@
 
     if (placeholder) placeholder.style.display = 'none';
     if (content) content.style.display = 'block';
+
+    const singleBanner = document.getElementById('singleScanActiveBanner');
+    const singleBannerText = document.getElementById('singleScanActiveBannerText');
+    const mergedBanner = document.getElementById('mergedStatusBanner');
+
+    if (scanData && scanData.isMerged) {
+      if (singleBanner) singleBanner.style.display = 'none';
+      if (mergedBanner) mergedBanner.style.display = 'flex';
+    } else if (scanData) {
+      if (mergedBanner) mergedBanner.style.display = 'none';
+      if (singleBanner && singleBannerText) {
+        const camCode = (scanData && extractCamCode(scanData.target_folder, '')) || 'Kamera';
+        singleBannerText.innerHTML = `<span>Hasil Scan Kamera: <strong>atlascm${camCode}</strong> (${scanData.found_files} File) — Langsung Aktif & Siap Disalin</span>`;
+        singleBanner.style.display = 'flex';
+      }
+    }
+
     if (resultCard) {
       resultCard.style.display = 'block';
-      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
@@ -2222,8 +2333,8 @@
             } else {
               switchDateTab('ALL');
             }
-            activateResultView();
             saveScanLog(data, code, data.target_folder);
+            activateResultView();
             return;
           }
         }
@@ -2524,6 +2635,7 @@
   // ==============================================================
   const STORAGE_KEY_LOGS = 'myrobin_camera_logs_v1';
   let isMergedActive = false;
+  let latestScannedLogId = null;
 
   function extractCamCode(s1, s2) {
     const combined = ((s1 || '') + ' ' + (s2 || '')).toLowerCase();
@@ -2561,7 +2673,7 @@
     const fp = generateScanFingerprint(effectiveCam, data.groups);
 
     // Cek apakah scan ini SAMA PERSIS (duplicate) dengan log yang sudah pernah disimpan
-    const isDuplicate = logs.some(l => {
+    const existingIndex = logs.findIndex(l => {
       if (l.fingerprint && l.fingerprint === fp) return true;
       return (l.cameraCode === effectiveCam &&
               l.grandTotalHMS === data.grand_total_hms &&
@@ -2569,8 +2681,9 @@
               l.dateListText === dateListStr);
     });
 
-    if (isDuplicate) {
-      console.log("Scan identik sudah ada di riwayat, tidak diduplikasi.");
+    if (existingIndex !== -1) {
+      console.log("Scan identik sudah ada di riwayat, tandai sebagai yang aktif.");
+      latestScannedLogId = logs[existingIndex].id;
       renderSavedLogsUI();
       return;
     }
@@ -2590,12 +2703,12 @@
       rawText: data.raw_text
     };
 
-    // Selalu simpan setiap scan baru walau ganti kartu SD atau beda tanggal
+    latestScannedLogId = newLog.id;
     logs.unshift(newLog);
 
     try {
       localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
-      showToast(`Hasil scan kamera atlascm${effectiveCam} (${newLog.foundFiles} file) disimpan ke riwayat!`);
+      showToast(`Hasil scan kamera atlascm${effectiveCam} (${newLog.foundFiles} file) langsung aktif di Laporan!`);
     } catch(e) {
       console.warn("Penyimpanan lokal penuh:", e);
     }
@@ -2621,33 +2734,48 @@
 
     section.style.display = 'block';
     if (summaryText) {
-      summaryText.textContent = `${logs.length} Kamera Tersimpan`;
+      summaryText.textContent = `${logs.length} Log Kamera Tersimpan`;
+    }
+
+    if (!latestScannedLogId && logs.length > 0) {
+      latestScannedLogId = logs[0].id;
     }
 
     if (quickNotice && quickNoticeText) {
       quickNotice.style.display = 'flex';
-      const camNames = logs.map(l => `atlascm${l.cameraCode}`).join(', ');
-      quickNoticeText.innerHTML = `<strong>Riwayat Aktif:</strong> ${logs.length} kamera tersimpan (${camNames}). Masukkan kode kamera lain lalu scan untuk menggabungkan hasilnya!`;
+      const activeLog = logs.find(l => l.id === latestScannedLogId) || logs[0];
+      quickNoticeText.innerHTML = `<strong>Kamera Aktif:</strong> atlascm${activeLog.cameraCode} (${activeLog.foundFiles} file). Tersimpan ${logs.length} riwayat kamera jika ingin digabungkan.`;
     }
 
     container.innerHTML = '';
     logs.forEach((log) => {
+      const isLatest = (log.id === latestScannedLogId);
       const row = document.createElement('div');
-      row.className = 'log-item-row';
+      row.className = `log-item-row ${isLatest ? 'is-latest' : ''}`;
+
+      // HANYA log yang sedang aktif / baru dicek yang tercentang! Log sebelumnya tidak dicentang!
+      const checkedAttr = isLatest ? 'checked' : '';
+
+      // Tanda jelas untuk hasil scan terbaru
+      const latestBadge = isLatest
+        ? `<span class="badge-latest-scan"><span class="pulse-dot-sm"></span> Hasil Scan Terbaru (Aktif)</span>`
+        : `<span style="font-size: 11px; color: var(--text-muted); background: #F1ECE0; padding: 2px 8px; border-radius: var(--radius-pill); font-weight: 600;">Log Sebelumnya</span>`;
+
       row.innerHTML = `
         <div class="log-item-left">
-          <input type="checkbox" class="log-checkbox" id="chk_${log.id}" data-id="${log.id}" checked>
+          <input type="checkbox" class="log-checkbox" id="chk_${log.id}" data-id="${log.id}" ${checkedAttr} onchange="updateMergeButtonState()">
           <span class="log-cam-pill">${ICONS.camera} atlascm${log.cameraCode}</span>
+          ${latestBadge}
           <div>
             <div style="font-size: 13px; font-weight: 700; color: var(--text-main);">${log.dateListText}</div>
             <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 1px;">
-              ${log.foundFiles} file • Total Durasi: <strong>${log.grandTotalHMS}</strong> (${log.grandTotalHours} Jam) • <span style="color: var(--text-subtle);">Tersimpan ${log.savedAt}</span>
+              ${log.foundFiles} file • Total: <strong>${log.grandTotalHMS}</strong> (${log.grandTotalHours} Jam) • <span style="color: var(--text-subtle);">Pukul ${log.savedAt}</span>
             </div>
           </div>
         </div>
         <div style="display: flex; align-items: center; gap: 8px;">
           <button type="button" class="btn-sd-change" onclick="viewSingleLog('${log.id}')" style="padding: 5px 12px; font-size: 11.5px;">
-            <span>Lihat Log Ini</span>
+            <span>${isLatest ? 'Lihat di Laporan' : 'Tampilkan Log Ini'}</span>
           </button>
           <button type="button" class="btn-icon-danger" onclick="deleteSingleLog('${log.id}')" title="Hapus log kamera ini">
             ${ICONS.trash}
@@ -2656,11 +2784,54 @@
       `;
       container.appendChild(row);
     });
+
+    updateMergeButtonState();
+  }
+
+  function updateMergeButtonState() {
+    const checkboxes = Array.from(document.querySelectorAll('.log-checkbox:checked'));
+    const btn = document.getElementById('btnMergeLogs');
+    const btnText = document.getElementById('btnMergeLogsText');
+    if (!btn) return;
+
+    const count = checkboxes.length;
+    if (count === 0) {
+      btn.disabled = true;
+      btn.className = 'btn-auto-scan btn-merge-single';
+      if (btnText) btnText.textContent = 'Pilih Minimal 1 Kamera';
+    } else if (count === 1) {
+      const selectedId = checkboxes[0].dataset.id;
+      const log = getAllSavedLogs().find(l => l.id === selectedId);
+      const camName = log ? `atlascm${log.cameraCode}` : 'Kamera';
+      btn.disabled = false;
+      btn.className = 'btn-auto-scan btn-merge-single';
+      if (btnText) btnText.textContent = `1 Kamera Terpilih (${camName}) — Sudah Aktif di Bawah`;
+    } else {
+      btn.disabled = false;
+      btn.className = 'btn-auto-scan';
+      if (btnText) btnText.innerHTML = `Gabungkan ${count} Log Kamera Terpilih &darr;`;
+    }
+  }
+
+  function handleMergeButtonClick() {
+    const checkboxes = Array.from(document.querySelectorAll('.log-checkbox:checked'));
+    if (checkboxes.length === 0) {
+      showAlert("Pilih / centang minimal 1 kamera dari riwayat log di atas.");
+      return;
+    }
+    if (checkboxes.length === 1) {
+      viewSingleLog(checkboxes[0].dataset.id);
+      return;
+    }
+    mergeSelectedLogs();
   }
 
   function deleteSingleLog(id) {
     const logs = getAllSavedLogs().filter(l => l.id !== id);
     localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+    if (latestScannedLogId === id) {
+      latestScannedLogId = logs.length > 0 ? logs[0].id : null;
+    }
     renderSavedLogsUI();
     showToast("Log kamera berhasil dihapus dari riwayat.");
   }
@@ -2668,6 +2839,7 @@
   function clearAllScanLogs() {
     if (!confirm("Apakah Anda yakin ingin menghapus semua riwayat log kamera tersimpan?")) return;
     localStorage.removeItem(STORAGE_KEY_LOGS);
+    latestScannedLogId = null;
     renderSavedLogsUI();
     document.getElementById('mergedStatusBanner').style.display = 'none';
     showToast("Semua riwayat log berhasil dibersihkan.");
@@ -2678,7 +2850,7 @@
     if (!log) return;
 
     isMergedActive = false;
-    document.getElementById('mergedStatusBanner').style.display = 'none';
+    latestScannedLogId = id; // Tandai log ini sebagai yang sedang aktif dilihat
 
     // Pulihkan format scanData dari log tunggal
     scanData = {
@@ -2712,6 +2884,7 @@
       switchDateTab('ALL');
     }
 
+    renderSavedLogsUI();
     activateResultView();
     showToast(`Menampilkan data kamera atlascm${log.cameraCode}`);
   }

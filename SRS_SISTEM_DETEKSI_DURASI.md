@@ -50,8 +50,8 @@ Sistem beroperasi pada arsitektur *Zero-Backend Serverless*. Seluruh berkas pemr
 |                             CLIENT BROWSER (HOST)                             |
 |                                                                               |
 |  +--------------------+    +---------------------+    +--------------------+  |
-|  |  Langkah 1: Izin   |    |  Langkah 2: Input   |    | Langkah 3: Profil  |  |
-|  |   Akses Kartu SD   |--->|     Kode Kamera     |--->|  & Lokasi UMKM     |  |
+|  |  Langkah 1: Izin   |    |  Langkah 2: Input   |    | Langkah 3: Riwayat |  |
+|  |   Akses Kartu SD   |--->| Kode & Scan Otomatis|--->| & Gabung (Opsional)|  |
 |  +--------------------+    +---------------------+    +--------------------+  |
 |            |                          |                          |            |
 |            v                          v                          |            |
@@ -64,8 +64,8 @@ Sistem beroperasi pada arsitektur *Zero-Backend Serverless*. Seluruh berkas pemr
 |            |                          |                          |            |
 |            v                          v                          v            |
 |  +--------------------+    +---------------------+    +--------------------+  |
-|  |  IndexedDB Store   |    |  LocalStorage Store |    | Langkah 4: Display |  |
-|  | ('activeSDCard')   |    | ('myrobin_scan_logs')|   | & Copy Report Text |  |
+|  |  IndexedDB Store   |    |  LocalStorage Store |    | Langkah 4: Direct  |  |
+|  | ('activeSDCard')   |    | ('myrobin_camera...)|    | Result & Report    |  |
 |  +--------------------+    +---------------------+    +--------------------+  |
 |                                                                               |
 +-------------------------------------------------------------------------------+
@@ -90,25 +90,32 @@ Sistem beroperasi pada arsitektur *Zero-Backend Serverless*. Seluruh berkas pemr
 ## 3. Persyaratan Antarmuka Eksternal (External Interfaces)
 
 ### 3.1 Antarmuka Pengguna (User Interface)
-Antarmuka disusun secara vertikal dalam 4 kartu panel (*card-panel*) yang selalu terlihat:
-* **UI-01 (Bilah Status Kartu SD)**:
+Antarmuka disusun secara vertikal dalam 4 kartu panel (*card-panel*) yang selalu terstruktur rapi:
+* **UI-01 (Langkah 1: Bilah Status Kartu SD)**:
   - Indikator status lingkaran: Abu-abu (Belum Terhubung), Hijau Daun (Terhubung).
   - Teks status: Menampilkan nama folder/drive terhubung (misal `D:` atau `recording`).
-  - Tombol aksi: `Beri Izin & Hubungkan SD Card` (saat belum terhubung) dan `Ganti Kartu SD` (saat terhubung).
-* **UI-02 (Input Nomor Kamera & Scan)**:
+  - Tombol aksi: `Beri Izin & Hubungkan SD Card` (saat belum terhubung) dan `Ganti SD Card` (saat terhubung).
+* **UI-02 (Langkah 2: Input Nomor Kamera & Scan Otomatis)**:
   - Input field 4 digit angka (`#camCode`) dengan filter ekspresi reguler numerik otomatis `replace(/[^0-9]/g, '').slice(0, 4)`.
-  - Tombol aksi: `Scan Otomatis` (`#scanBtn`) dengan ikon pencarian SVG dan teks dinamis (*Memindai...* saat proses berjalan).
-* **UI-03 (Profil Petugas & Alokasi Lokasi)**:
-  - Input nama petugas (`#userName`), role (`#userRole`), dan tanggal laporan (`#reportDate`).
-  - Toggle alokasi lokasi multi-file per episode (`#perFileLocBox`) untuk pembagian waktu kerja antar UMKM.
-* **UI-04 (Panel Hasil & Laporan)**:
-  - Placeholder kosong (`#resultEmptyPlaceholder`) saat belum ada data.
-  - Konten aktif (`#resultActiveContent`) yang menyajikan:
-    - 4 Kotak Stat Utama: Grand Total (HMS), Jam Desimal, Rentang Tanggal, Jumlah File.
-    - Tab navigasi tanggal dinamis (`#dateTabsNav`).
-    - Tabel ringkasan harian beserta jam mulai, jam selesai, dan durasi.
-    - Blok pratinjau teks laporan siap salin (`#codeOutput`).
-    - Tombol `Salin Laporan` (`#copyBtn`) dan `Reset`.
+  - Tombol aksi: `Scan Otomatis` (`#scanBtn`) dengan ikon SVG dan teks dinamis (*Memindai...* saat proses berjalan).
+  - Tombol alternatif: `Buka SD Card / Folder Manual` (`#btnBrowseFolder`).
+* **UI-03 (Langkah 3: Riwayat Log Kamera & Penggabungan Multi-Kamera - Opsional)**:
+  - Kotak pemberitahuan alur: Menjelaskan bahwa 1 kali scan otomatis langsung menampilkan hasil di Langkah 4 tanpa perlu menekan tombol apa pun di Langkah 3.
+  - Seleksi cerdas log:
+    - Hanya hasil scan kamera terbaru yang berstatus tercentang otomatis (`checked = true`).
+    - Riwayat pemindaian sebelumnya berstatus tidak tercentang (`checked = false`).
+    - Baris scan terbaru ditandai secara visual dengan lencana `Hasil Scan Terbaru (Aktif)` dan garis tepi aksen.
+  - Tombol aksi cerdas (`#btnMergeLogs`):
+    - Berstatus `1 Kamera Terpilih — Sudah Aktif di Bawah` saat hanya 1 log tercentang.
+    - Berstatus `Gabungkan X Log Kamera Terpilih` saat $\ge 2$ log kamera dicentang.
+* **UI-04 (Langkah 4: Panel Hasil Rekap Durasi & Template Laporan)**:
+  - Banner status pemindaian tunggal (`#singleScanActiveBanner`) atau banner gabungan (`#mergedStatusBanner`).
+  - Profil Petugas terintegrasi secara ringkas (`#profName`, `#profRole`, `#profCamBawa`, `#profCamAktif`) tersimpan persisten di LocalStorage.
+  - Tab navigasi tanggal dinamis (`#dateTabsNav`).
+  - 4 Kotak Stat Utama: Grand Total (HMS), Jam Desimal, Rentang Tanggal, Jumlah File.
+  - Tabel ringkasan harian beserta jam mulai, jam selesai, durasi, dan aksi `Buka Laporan`.
+  - Panel input tanggal spesifik: Lokasi UMKM, pengaturan lokasi per file jam tertentu, dan catatan operasional.
+  - Blok pratinjau teks laporan siap kirim (`#singleReportPreview`) dengan tombol salin 1 klik.
 
 ### 3.2 Antarmuka Sistem Berkas (Hardware/Storage Interface)
 * Menggunakan antarmuka W3C `window.showDirectoryPicker({ mode: 'read' })`.
@@ -173,9 +180,9 @@ Antarmuka disusun secara vertikal dalam 4 kartu panel (*card-panel*) yang selalu
 ### 4.3 Riwayat Log & Penggabungan Multi-Kamera (Module: Log Aggregator)
 
 #### REQ-LOG-001: Pencegahan Duplikasi Log
-* **Deskripsi**: Log pemindaian disimpan secara otomatis dengan validasi keunikan.
+* **Deskripsi**: Log pemindaian disimpan secara otomatis dengan validasi keunikan sidik jari berkas (*fingerprint*).
 * **Logika Pemrosesan**:
-  Kombinasi `date + cameraCode + grand_total_seconds + found_files` dievaluasi. Jika sudah ada entri dengan parameter identik, penyimpanan dilewati untuk mencegah data ganda.
+  Kombinasi `date + cameraCode + grand_total_seconds + found_files` serta daftar sidik jari berkas dievaluasi. Jika sudah ada entri dengan parameter identik, penyimpanan dilewati untuk mencegah data ganda.
 
 #### REQ-LOG-002: Algoritma Penggabungan Multi-Kamera (Merge Engine)
 * **Deskripsi**: Menggabungkan data dari 2 atau lebih kartu SD/kamera yang beroperasi pada hari yang sama.
@@ -185,6 +192,16 @@ Antarmuka disusun secara vertikal dalam 4 kartu panel (*card-panel*) yang selalu
   3. Hitung ulang jam aktual (`grand_total_hours` dan `grand_total_hms`).
   4. Hitung jumlah kamera aktif unik dari set `camera_code`.
   5. Perbarui seluruh tabel UI Langkah 4 dan blok teks laporan.
+
+#### REQ-LOG-003: Seleksi Cerdas & Penandaan Visual Scan Terbaru
+* **Deskripsi**: Sistem memastikan pengalaman 1 kali klik (*1-click scan to report*) tanpa mengharuskan pengguna berinteraksi di Langkah 3.
+* **Logika Pemrosesan**:
+  1. Setiap pemindaian baru otomatis menandai log tersebut sebagai `latestScannedLogId`.
+  2. Pada daftar riwayat, **hanya log terbaru** yang diberi status `checked = true`. Seluruh log riwayat sebelumnya diberi status `checked = false`.
+  3. Baris log terbaru diberi lencana visual `Hasil Scan Terbaru (Aktif)` dengan titik animasi *pulse*.
+  4. Tombol aksi menampilkan teks konfirmasi adaptif:
+     - Jika 1 log tercentang: `1 Kamera Terpilih — Sudah Aktif di Bawah`.
+     - Jika $\ge 2$ log tercentang: `Gabungkan X Log Kamera Terpilih`.
 
 ### 4.4 Format Laporan Harian (Module: Report Generator)
 
